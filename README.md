@@ -13,13 +13,15 @@ Candidate: **Dhruv Kumar** · VIT Bhopal University · 23BCE10160
 
 | Surface | URL |
 |---|---|
-| Self-contained report | https://yubi-challenge-2.vercel.app |
-| API health | https://yubi-challenge-2.vercel.app/api/health |
-| Interactive API docs | https://yubi-challenge-2.vercel.app/api/docs |
+| Self-contained report | [yubi-challenge-2.vercel.app](https://yubi-challenge-2.vercel.app) |
+| API console (CDN-free) | [yubi-challenge-2.vercel.app/api/docs](https://yubi-challenge-2.vercel.app/api/docs) |
+| API health | [yubi-challenge-2.vercel.app/api/health](https://yubi-challenge-2.vercel.app/api/health) |
 
 Vercel serves the report at `/` and the FastAPI inference engine at `/api/*`
 (Python 3.12 function, pinned `requirements.txt`, bundled model and sample
-market). Deployment details, bundle reasoning and curl examples are in
+market). The API console uses only inline CSS/JS, so it renders without any
+external CDN; `/docs` and `/health` are short aliases for the same pages.
+Deployment details, bundle reasoning and curl examples are in
 [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ## One-command run
@@ -79,7 +81,7 @@ uv sync --frozen --all-groups
 # 2. Train, calibrate, evaluate, render
 uv run --frozen python -m src.cli run
 
-# 3. Run the invariant suite (123 tests)
+# 3. Run the invariant suite (124 tests)
 uv run --frozen python -m pytest -q
 
 # 4. Lint and type-check
@@ -122,7 +124,7 @@ yubi-challenge-2/
 │   ├── benchmark.py           # real measured benchmark harness
 │   └── fill_submission.py     # numbers pulled from measured JSON artifacts
 ├── docs/SUBMISSION_CHECKLIST.md
-└── tests/                     # 123 invariant, unit, API and CLI tests
+└── tests/                     # 124 invariant, unit, API and CLI tests
 ```
 
 ## Method in one page

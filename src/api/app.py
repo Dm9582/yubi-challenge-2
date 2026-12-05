@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from ..config import REPO_ROOT, AppConfig, json_safe
 from ..data.loader import load_market
@@ -31,6 +31,7 @@ from ..schemas import (
     PriceRequest,
     PriceResponse,
 )
+from .console import API_CONSOLE_HTML
 
 
 class ServiceState:
@@ -77,6 +78,8 @@ def create_app(config_source: AppConfig | str | Path | None = None) -> FastAPI:
             "Point estimates, conformal intervals and abstention signals for "
             "non-actively traded fixed-income instruments."
         ),
+        docs_url=None,
+        redoc_url=None,
         lifespan=lifespan,
     )
 
@@ -91,6 +94,26 @@ def create_app(config_source: AppConfig | str | Path | None = None) -> FastAPI:
     async def _value_error_handler(_request: Request, exc: ValueError) -> JSONResponse:
         body = ErrorResponse(error="invalid_request", detail=str(exc))
         return JSONResponse(status_code=400, content=body.model_dump(mode="json"))
+
+    @app.get("/", include_in_schema=False)
+    def index() -> dict[str, Any]:
+        return {
+            "service": "illiquid-asset-valuation",
+            "version": "1.0.0",
+            "docs": "/api/docs",
+            "health": "/api/health",
+            "endpoints": [
+                "/health",
+                "/model",
+                "/predict",
+                "/predict/batch",
+                "/openapi.json",
+            ],
+        }
+
+    @app.get("/docs", include_in_schema=False)
+    def console() -> HTMLResponse:
+        return HTMLResponse(API_CONSOLE_HTML)
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:

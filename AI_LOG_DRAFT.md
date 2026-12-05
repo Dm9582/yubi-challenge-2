@@ -208,3 +208,21 @@ as plain data (model/calibration policy plus path strings), added a
 redeployed.  Live verification: `/api/health` returns
 `model_loaded=true`, `/api/predict` returns 200 with OAS 184.35 bps, and
 `/api/model` returns the training metadata.
+
+## Incident 13 — API docs depended on a public CDN
+
+**What the AI wrote.** The first deployment kept FastAPI's default Swagger UI,
+which loads `swagger-ui.css` and its JavaScript from `cdn.jsdelivr.net`.  On a
+network where that CDN is blocked or slow, `/api/docs` returns HTTP 200 but the
+browser shows a blank or partial page, so a reviewer may conclude the API is
+broken even though `/api/health` is healthy.
+
+**Diagnosis.** The HTML was served correctly; the failure was the external
+dependency, not the function.  A submission link must render without relying on
+a third-party CDN.
+
+**Fix.** Replaced Swagger UI with a self-contained console
+(`src/api/console.py`): inline CSS/JS, live health and model checks, an editable
+prediction form, and an endpoint table.  Added `/docs` and `/health` aliases and
+a JSON index at `/api`.  A regression test asserts the page contains no
+`cdn.jsdelivr.net` or `swagger-ui` reference.

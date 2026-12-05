@@ -5,6 +5,30 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/health",
+      "destination": "/api?__route=health"
+    },
+    {
+      "source": "/docs",
+      "destination": "/api?__route=docs"
+    },
+    {
+      "source": "/model",
+      "destination": "/api?__route=model"
+    },
+    {
+      "source": "/predict/batch",
+      "destination": "/api?__route=predict/batch"
+    },
+    {
+      "source": "/predict",
+      "destination": "/api?__route=predict"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "/api?__route=openapi.json"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api?__route=:path*"
     },

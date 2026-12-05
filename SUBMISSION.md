@@ -1,8 +1,8 @@
 Problem Number & Title: Problem 2 – Illiquid Asset Valuation & Uncertainty Calibration
 Candidate Name: Dhruv Kumar
 Institution & Roll Identifier: VIT Bhopal University | 23BCE10160
-GitHub Repository Link: https://github.com/Dm9582/yubi-challenge-2
-Target Commit Hash: 23ba83bdcd8e931b382a7338571961646da3e151
+GitHub Repository Link: <REPO_URL>
+Target Commit Hash: <COMMIT_SHA>
 
 ## 1. Problem Definition
 
@@ -16,7 +16,7 @@ Trade-offs: the ensemble trades transparency for accuracy but exposes components
 
 ## 3. User Interface Design wherever applicable
 
-`reports/report.html` is a dependency-free page with reliability curves, coverage tables, metrics, stress ablation and worst misses; no CDN. FastAPI exposes health/model/predict/batch endpoints; the CLI covers run/predict/serve/benchmark. Live: https://yubi-challenge-2.vercel.app (report + FastAPI).
+`reports/report.html` is a dependency-free page with reliability curves, coverage tables, metrics, stress ablation and worst misses; no CDN. FastAPI's CDN-free console at `/api/docs` exposes health/model/predict/batch endpoints; the CLI covers run/predict/serve/benchmark. Live: https://yubi-challenge-2.vercel.app.
 
 ## 4. System Architecture & Technical Approach
 

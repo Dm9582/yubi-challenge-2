@@ -107,6 +107,22 @@ def test_missing_artifact_is_a_clean_degraded_service(system, tmp_path) -> None:
         assert "model" in prediction.json()["detail"].lower()
 
 
+def test_api_console_is_self_contained(system) -> None:
+    with TestClient(create_app(system.config)) as client:
+        index = client.get("/")
+        assert index.status_code == 200
+        assert index.json()["service"] == "illiquid-asset-valuation"
+        assert "/predict" in index.json()["endpoints"]
+
+        docs = client.get("/docs")
+        assert docs.status_code == 200
+        assert docs.headers["content-type"].startswith("text/html")
+        assert "Illiquid Asset Valuation API" in docs.text
+        assert "Run prediction" in docs.text
+        assert "cdn.jsdelivr.net" not in docs.text
+        assert "swagger-ui" not in docs.text
+
+
 def _write_config(system, path):
     config = system.config
     payload = {

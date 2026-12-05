@@ -79,7 +79,7 @@ Trade-offs: the ensemble trades transparency for accuracy but exposes components
 
 ## 3. User Interface Design wherever applicable
 
-`reports/report.html` is a dependency-free page with reliability curves, coverage tables, metrics, stress ablation and worst misses; no CDN. FastAPI exposes health/model/predict/batch endpoints; the CLI covers run/predict/serve/benchmark. Live: https://yubi-challenge-2.vercel.app (report + FastAPI).
+`reports/report.html` is a dependency-free page with reliability curves, coverage tables, metrics, stress ablation and worst misses; no CDN. FastAPI's CDN-free console at `/api/docs` exposes health/model/predict/batch endpoints; the CLI covers run/predict/serve/benchmark. Live: https://yubi-challenge-2.vercel.app.
 
 ## 4. System Architecture & Technical Approach
 

@@ -5,13 +5,16 @@
 | Surface | URL |
 |---|---|
 | Self-contained HTML report | https://yubi-challenge-2.vercel.app |
+| Self-contained API console | https://yubi-challenge-2.vercel.app/api/docs |
 | FastAPI health | https://yubi-challenge-2.vercel.app/api/health |
 | Model metadata | https://yubi-challenge-2.vercel.app/api/model |
-| Swagger UI | https://yubi-challenge-2.vercel.app/api/docs |
 | OpenAPI schema | https://yubi-challenge-2.vercel.app/api/openapi.json |
 
+Short aliases: `https://yubi-challenge-2.vercel.app/docs` and
+`https://yubi-challenge-2.vercel.app/health`.
+
 Vercel project: `venator1/yubi-challenge-2`  
-Production deployment: `dpl_5swrQ5PpXa3XBdeyhFmQZPkCYdJJ`  
+Latest verified production deployment: `dpl_9nYZL151sH9LihVCrpePzgxc3fqG`  
 Core bundle: 272.82 MB uncompressed before Vercel dependency optimization;
 the emitted function is 49.08 MB, below the 500 MB Python limit.
 
@@ -29,6 +32,10 @@ the emitted function is 49.08 MB, below the 500 MB Python limit.
 - `/api/health` is the readiness probe; `/api/model` returns training and
   calibration metadata; `/api/predict` and `/api/predict/batch` return point
   estimates, conformal intervals, abstention flags and explanations.
+- `/api/docs` is a fully self-contained API console (inline CSS/JS, no CDN),
+  with live health/model checks and an editable prediction form. This avoids
+  the blank-page failure that can occur when a public CDN is blocked.
+- `/api` returns a small JSON index of the service and its routes.
 
 ## Live checks
 
