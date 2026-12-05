@@ -79,7 +79,7 @@ Trade-offs: the ensemble trades transparency for accuracy but exposes components
 
 ## 3. User Interface Design wherever applicable
 
-`reports/report.html` is a dependency-free page with reliability curves, coverage tables, metrics, stress ablation and worst misses; no CDN. FastAPI exposes health/model/predict/batch endpoints; the CLI covers run/predict/serve/benchmark.
+`reports/report.html` is a dependency-free page with reliability curves, coverage tables, metrics, stress ablation and worst misses; no CDN. FastAPI exposes health/model/predict/batch endpoints; the CLI covers run/predict/serve/benchmark. Live: https://yubi-challenge-2.vercel.app (report + FastAPI).
 
 ## 4. System Architecture & Technical Approach
 
@@ -105,7 +105,7 @@ Accuracy vs interpretability: the stack wins MAE while structural/comparable vie
 
 Engines: DeepSeek V4.1 Flash Free via OpenCode; pypdf; uv, pytest, Hypothesis, ruff, mypy. Human review approved every change.
 
-Flawed AI logic 1: `yield_from_price` solved in decimal but returned percent, so 7.5% became 0.075; the round-trip test exposed the factor-of-100 error. Fixed by solving in percent with bracket [-50, 200] and adding explicit round-trip tests. Flawed AI logic 2: the first ACI froze its calibration scores, so stress coverage stalled at 73.3% against 90%; the stress test showed alpha adapting without new residuals. Added a 300-score buffer and gamma=0.02, raising stress coverage to {_pct(aci["aci_coverage"]["coverage"])}. Other incidents are documented with fixes in `AI_LOG_DRAFT.md`.
+Flawed AI logic 1: `yield_from_price` solved in decimal but returned percent, so 7.5% became 0.075; the round-trip test exposed the factor-of-100 error. Fixed by solving in percent with bracket [-50, 200] and adding explicit round-trip tests. Flawed AI logic 2: the first ACI froze its calibration scores, so stress coverage stalled at 73.3% against 90%; the stress test showed alpha adapting without new residuals. Added a 300-score buffer and gamma=0.02, raising stress coverage to {_pct(aci["aci_coverage"]["coverage"])}. Third: a WindowsPath pickle failed on Linux/Vercel; fixed by path-free serialization and a portable unpickler. Full trail: `AI_LOG_DRAFT.md`.
 """
 
 

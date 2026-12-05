@@ -186,3 +186,25 @@ contained the true `n_requests`.
 
 **Fix.** Replaced the hardcoded number with a reference to
 `inference.batch.n_requests` and kept the measured count in the payload.
+
+## Incident 12 — Windows-only model pickle failed on Vercel/Linux
+
+**What the AI wrote.** `ModelBundle` was pickled with its full `AppConfig`,
+including `pathlib.Path` fields.  On Windows this embedded `WindowsPath`;
+Vercel's Linux function then raised
+`NotImplementedError: cannot instantiate 'WindowsPath' on your system` during
+cold start.  `/api/health` returned `degraded` and `/api/model` returned 503
+even though the same artifact worked locally.
+
+**Diagnosis.** The live deployment exposed a portability bug that the
+platform-specific test suite could not see.  Pickle reconstructs the nested
+`WindowsPath` object before `ModelBundle.__setstate__` runs, so adding a load
+hook alone is insufficient for legacy artifacts.
+
+**Fix.** Added `ModelBundle.__getstate__`/`__setstate__` to serialize the config
+as plain data (model/calibration policy plus path strings), added a
+`_PortableUnpickler` that maps legacy `WindowsPath`/`PosixPath` entries to
+`PureWindowsPath`/`PurePosixPath`, regenerated `reports/model.pkl`, and
+redeployed.  Live verification: `/api/health` returns
+`model_loaded=true`, `/api/predict` returns 200 with OAS 184.35 bps, and
+`/api/model` returns the training metadata.

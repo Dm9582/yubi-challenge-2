@@ -1,0 +1,14 @@
+.venv/
+.git/
+.github/
+pyproject.toml
+uv.lock
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+tests/
+docs/
+scripts/
+data/stress/
+reports/*.tmp

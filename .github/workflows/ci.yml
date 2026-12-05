@@ -23,9 +23,9 @@ jobs:
       - name: Sync locked environment
         run: uv sync --frozen --all-groups
       - name: Lint
-        run: uv run --frozen ruff check src scripts tests
+        run: uv run --frozen ruff check src scripts tests api
       - name: Type-check
-        run: uv run --frozen mypy src scripts
+        run: uv run --frozen mypy src scripts api
       - name: Tests
         run: uv run --frozen python -m pytest -q
       - name: End-to-end pipeline

@@ -9,6 +9,19 @@ explanation for every request.
 
 Candidate: **Dhruv Kumar** · VIT Bhopal University · 23BCE10160
 
+## Live deployment
+
+| Surface | URL |
+|---|---|
+| Self-contained report | https://yubi-challenge-2.vercel.app |
+| API health | https://yubi-challenge-2.vercel.app/api/health |
+| Interactive API docs | https://yubi-challenge-2.vercel.app/api/docs |
+
+Vercel serves the report at `/` and the FastAPI inference engine at `/api/*`
+(Python 3.12 function, pinned `requirements.txt`, bundled model and sample
+market). Deployment details, bundle reasoning and curl examples are in
+[`DEPLOYMENT.md`](DEPLOYMENT.md).
+
 ## One-command run
 
 ```bash
@@ -17,7 +30,7 @@ make run
 
 This trains the ensemble on the bundled sample market, calibrates conformal
 intervals, evaluates normal and stressed markets, and writes all artifacts to
-`reports/`. On the reference laptop it completes in about **58 seconds** (the
+`reports/`. On the reference laptop it completes in about **31 seconds** (the
 challenge ceiling is 3 minutes). No GPU, network, Docker or external data is
 needed once dependencies are installed.
 
@@ -34,6 +47,16 @@ Docker:
 docker build -t yubi-challenge-2 .
 docker run --rm yubi-challenge-2
 ```
+
+Vercel (already linked to `venator1/yubi-challenge-2`):
+
+```bash
+vercel deploy --prod --scope venator1
+```
+
+The Vercel build intentionally excludes `pyproject.toml`/`uv.lock` so the
+function uses Python 3.12 + `requirements.txt`; the repository, Docker image
+and test suite remain pinned to Python 3.11.15.
 
 ## What is produced
 
@@ -56,7 +79,7 @@ uv sync --frozen --all-groups
 # 2. Train, calibrate, evaluate, render
 uv run --frozen python -m src.cli run
 
-# 3. Run the invariant suite (122 tests)
+# 3. Run the invariant suite (123 tests)
 uv run --frozen python -m pytest -q
 
 # 4. Lint and type-check
@@ -78,6 +101,10 @@ yubi-challenge-2/
 ├── Makefile
 ├── pyproject.toml             # exact pinned dependencies
 ├── uv.lock                    # hash-locked resolution
+├── vercel.json                # static report + /api function routing
+├── requirements.txt           # pinned Vercel runtime dependencies
+├── api/index.py               # Vercel ASGI entrypoint for FastAPI
+├── DEPLOYMENT.md              # live URLs, platform notes, curl examples
 ├── configs/sample.json        # runtime configuration
 ├── data/
 │   ├── sample/                # normal market + hidden/truth.csv
@@ -95,7 +122,7 @@ yubi-challenge-2/
 │   ├── benchmark.py           # real measured benchmark harness
 │   └── fill_submission.py     # numbers pulled from measured JSON artifacts
 ├── docs/SUBMISSION_CHECKLIST.md
-└── tests/                     # 122 invariant, unit, API and CLI tests
+└── tests/                     # 123 invariant, unit, API and CLI tests
 ```
 
 ## Method in one page

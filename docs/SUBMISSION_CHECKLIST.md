@@ -9,9 +9,10 @@ from the Docker build context.
 | Mandate | Evidence |
 |---|---|
 | Required root structure (`README.md`, `SUBMISSION.md`, `Dockerfile`, `src/`, `tests/`) | All present at the repository root. `pyproject.toml`, `uv.lock`, `Makefile`, `configs/`, `data/sample/`, `data/stress/`, `scripts/`, and `reports/` are supporting artifacts. |
-| One-command end-to-end execution under 3 minutes | `make run` and `docker run` are documented in `README.md`; the measured cold pipeline is 58.0 s (median of real runs) in `reports/benchmark.json`. |
+| One-command end-to-end execution under 3 minutes | `make run` and `docker run` are documented in `README.md`; the measured cold pipeline is 30.7 s (median of real runs) in `reports/benchmark.json`. |
+| Live deployment and API | `vercel.json`, `api/index.py`, `requirements.txt`, `DEPLOYMENT.md`; public report and FastAPI at https://yubi-challenge-2.vercel.app. Verified `/api/health` (`model_loaded=true`) and `/api/predict` (OAS 184.35 bps). |
 | Strict dependency pinning and reproducible build | Exact versions in `pyproject.toml`; resolved hashes in `uv.lock`; Python 3.11.15 and uv 0.11.3 pinned in `Dockerfile`; `uv sync --frozen --all-groups` in `Makefile` and CI. |
-| Automated invariant / empirical proof | 122 tests in `tests/`; last native run: `122 passed in 127.78s`. Test-to-mandate map below. |
+| Automated invariant / empirical proof | 123 tests in `tests/`; last native run: `123 passed`. Test-to-mandate map below. |
 | Dynamic and adversarial generalization; no hardcoding | `src/data/generator.py` produces seeded synthetic markets; `src/model/` trains on features only; hidden truth is isolated under `data/*/hidden/` and is never joined into features. `tests/test_no_hardcoding.py` checks sensitivity to economically meaningful inputs and the absence of identifier features. `tests/test_robustness_and_validation.py` covers adversarial inputs. |
 | Codebase freeze and exact SHA | Commands in section 4 below. The challenge deadline is Sunday 5:00 PM IST; do not push after the cutoff. |
 
@@ -43,8 +44,8 @@ Native, from a clean checkout with Python 3.11 and uv installed:
 uv sync --frozen --all-groups
 uv run --frozen python -m src.cli run
 uv run --frozen python -m pytest -q
-uv run --frozen ruff check src scripts tests
-uv run --frozen mypy src scripts
+uv run --frozen ruff check src scripts tests api
+uv run --frozen mypy src scripts api
 uv run --frozen python -m scripts.benchmark --repeats 2
 uv run --frozen python -m scripts.fill_submission
 ```
@@ -58,6 +59,17 @@ docker run --rm yubi-challenge-2
 
 The Docker build runs the full pipeline once as a build-time smoke test; the
 runtime command runs it again. The image is offline-capable after build.
+
+Vercel:
+
+```bash
+vercel link --yes --scope venator1 --project yubi-challenge-2
+vercel deploy --prod --yes --scope venator1
+curl https://yubi-challenge-2.vercel.app/api/health
+```
+
+The report is served at `/`, the FastAPI function at `/api/*`; see
+`DEPLOYMENT.md` for the runtime split and live curl examples.
 
 Measured artifacts (current working tree):
 
@@ -137,7 +149,7 @@ deadline.
 Executed natively with the locked Python 3.11.15 environment:
 
 - Full pipeline (`python -m src.cli run`).
-- Full test suite (`122 passed`).
+- Full test suite (`123 passed`).
 - Ruff and mypy.
 - Real benchmark harness (`python -m scripts.benchmark --repeats 2`).
 - Submission generator and word-count gate.

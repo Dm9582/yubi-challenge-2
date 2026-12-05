@@ -80,6 +80,18 @@ def test_artifact_round_trip_preserves_predictions(system, tmp_path) -> None:
     assert original.model_dump(mode="json") == reloaded.model_dump(mode="json")
 
 
+def test_bundle_pickle_is_path_flavour_independent(system, tmp_path) -> None:
+    path = tmp_path / "portable_model.pkl"
+    save_bundle(system.bundle, path)
+    raw = path.read_bytes()
+    assert b"WindowsPath" not in raw
+    assert b"PosixPath" not in raw
+    restored = load_bundle(path)
+    assert restored.config.model == system.bundle.config.model
+    assert restored.config.calibration == system.bundle.config.calibration
+    assert restored.config.abstention == system.bundle.config.abstention
+
+
 def test_gbm_fit_is_reproducible(system) -> None:
     X = system.train_frame.X
     y = system.train_frame.y

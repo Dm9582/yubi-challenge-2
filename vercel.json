@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "reports",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api?__route=:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/report"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{reports/model.pkl,data/sample/**,configs/**,src/**}"
+    }
+  }
+}

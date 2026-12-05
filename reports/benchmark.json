@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T03:45:52.137485+00:00",
+  "generated_at_utc": "2026-12-05T05:30:58.554802+00:00",
   "kind": "measured",
   "environment": {
     "platform": "Windows-10-10.0.26300-SP0",
@@ -30,22 +30,22 @@
   "pipeline": {
     "runs": [
       {
-        "wall_seconds": 58.4514306000201,
-        "runtime_seconds": 58.436041399952956,
+        "wall_seconds": 29.82580740004778,
+        "runtime_seconds": 29.818209600052796,
         "stages": {
-          "load_seconds": 0.5263443000148982,
-          "train_seconds": 12.838913599960506,
-          "calibrate_seconds": 0.26250750001054257,
-          "test_evaluate_seconds": 7.257018200005405,
-          "stress_evaluate_seconds": 30.047515199985355,
-          "artifact_write_seconds": 0.16883350000716746,
-          "report_render_seconds": 0.19190719991456717,
-          "total_seconds": 58.436041399952956
+          "load_seconds": 0.16065209999214858,
+          "train_seconds": 6.574820199981332,
+          "calibrate_seconds": 0.15126969991251826,
+          "test_evaluate_seconds": 3.5492358999326825,
+          "stress_evaluate_seconds": 16.676553299999796,
+          "artifact_write_seconds": 0.08476890006568283,
+          "report_render_seconds": 0.08763029996771365,
+          "total_seconds": 29.818209600052796
         },
         "train": {
-          "load_seconds": 0.5263443000148982,
-          "train_seconds": 12.838913599960506,
-          "calibrate_seconds": 0.26250750001054257,
+          "load_seconds": 0.16065209999214858,
+          "train_seconds": 6.574820199981332,
+          "calibrate_seconds": 0.15126969991251826,
           "n_train_rows": 1483,
           "n_train_issuers": 174,
           "n_calibration_instruments": 174,
@@ -76,26 +76,26 @@
             "calib_mae_crossfit_bps": 19.943125135747625,
             "fallback": false
           },
-          "rss_mb": 164.953125
+          "rss_mb": 164.1640625
         }
       },
       {
-        "wall_seconds": 57.51430369995069,
-        "runtime_seconds": 57.497229899978265,
+        "wall_seconds": 31.59280400001444,
+        "runtime_seconds": 31.58574720006436,
         "stages": {
-          "load_seconds": 0.5012254000175744,
-          "train_seconds": 12.748248900054023,
-          "calibrate_seconds": 0.2530525999609381,
-          "test_evaluate_seconds": 6.2233798999805,
-          "stress_evaluate_seconds": 30.45082570007071,
-          "artifact_write_seconds": 0.16921959992032498,
-          "report_render_seconds": 0.18510979996062815,
-          "total_seconds": 57.497229899978265
+          "load_seconds": 0.19197669997811317,
+          "train_seconds": 7.514738400001079,
+          "calibrate_seconds": 0.15015669993590564,
+          "test_evaluate_seconds": 3.4949320000596344,
+          "stress_evaluate_seconds": 17.693312300019898,
+          "artifact_write_seconds": 0.09114599996246397,
+          "report_render_seconds": 0.09136329998727888,
+          "total_seconds": 31.58574720006436
         },
         "train": {
-          "load_seconds": 0.5012254000175744,
-          "train_seconds": 12.748248900054023,
-          "calibrate_seconds": 0.2530525999609381,
+          "load_seconds": 0.19197669997811317,
+          "train_seconds": 7.514738400001079,
+          "calibrate_seconds": 0.15015669993590564,
           "n_train_rows": 1483,
           "n_train_issuers": 174,
           "n_calibration_instruments": 174,
@@ -126,61 +126,61 @@
             "calib_mae_crossfit_bps": 19.943125135747625,
             "fallback": false
           },
-          "rss_mb": 172.78515625
+          "rss_mb": 169.453125
         }
       }
     ],
-    "median_wall_seconds": 57.982867149985395,
+    "median_wall_seconds": 30.70930570003111,
     "median_stage_seconds": {
-      "load_seconds": 0.5137848500162363,
-      "train_seconds": 12.793581250007264,
-      "calibrate_seconds": 0.25778004998574033,
-      "test_evaluate_seconds": 6.7401990499929525,
-      "stress_evaluate_seconds": 30.249170450028032,
-      "artifact_write_seconds": 0.16902654996374622,
-      "report_render_seconds": 0.18850849993759766,
-      "total_seconds": 57.96663564996561
+      "load_seconds": 0.17631439998513088,
+      "train_seconds": 7.044779299991205,
+      "calibrate_seconds": 0.15071319992421195,
+      "test_evaluate_seconds": 3.5220839499961585,
+      "stress_evaluate_seconds": 17.184932800009847,
+      "artifact_write_seconds": 0.0879574500140734,
+      "report_render_seconds": 0.08949679997749627,
+      "total_seconds": 30.70197840005858
     }
   },
   "inference": {
     "warm_single_request": {
       "n": 40,
-      "mean_ms": 63.762609992409125,
-      "p50_ms": 58.16824996145442,
-      "p95_ms": 107.1959299908485,
-      "min_ms": 44.98599993530661,
-      "max_ms": 132.01499998103827
+      "mean_ms": 38.41785499243997,
+      "p50_ms": 35.5802999692969,
+      "p95_ms": 61.38482000678775,
+      "min_ms": 26.592500042170286,
+      "max_ms": 83.20879994425923
     },
     "batch": {
       "n_requests": 179,
       "repeats": 5,
-      "median_ms": 5951.725399936549,
-      "p50_ms": 5951.725399936549,
-      "p95_ms": 6039.435640047304,
-      "requests_per_second": 30.07531227867272,
-      "ms_per_request": 33.249862569477926
+      "median_ms": 3746.562199899927,
+      "p50_ms": 3746.562199899927,
+      "p95_ms": 4157.099439995363,
+      "requests_per_second": 47.77713286190236,
+      "ms_per_request": 20.930515083239815
     },
     "api_single_request": {
       "n": 20,
-      "mean_ms": 77.98061498324387,
-      "p50_ms": 66.23464997392148,
-      "p95_ms": 142.37807002500634,
-      "min_ms": 57.37389996647835,
-      "max_ms": 162.2629000339657
+      "mean_ms": 50.579804996959865,
+      "p50_ms": 42.819000023882836,
+      "p95_ms": 96.9554199895356,
+      "min_ms": 33.419599989429116,
+      "max_ms": 111.11649998929352
     },
     "deterministic_output_hash": "62e89a9a7e0800dc74d2850ce72808c0411443b93cc9e32f03f1909ba8d71130",
     "repeat_hash_matches": true,
     "memory": {
-      "rss_mb": 187.53125,
-      "peak_wset_mb": 187.859375
+      "rss_mb": 187.12890625,
+      "peak_wset_mb": 187.46875
     }
   },
-  "benchmark_wall_seconds": 178.32772929989733,
+  "benchmark_wall_seconds": 96.5866379000945,
   "notes": [
     "All timings are wall-clock measurements on the host above; none are estimates.",
     "The cold pipeline includes synthetic-data loading, training, calibration, evaluation, artifact writing and HTML rendering.",
     "Single-request latency is the in-process PricingEngine path; API latency adds FastAPI/JSON overhead.",
-    "Batch throughput uses the complete 86-instrument held-out test split.",
+    "Batch throughput uses the complete held-out test split; see inference.batch.n_requests.",
     "Docker build/run overhead is excluded and must be measured separately on a Docker-capable host."
   ]
 }

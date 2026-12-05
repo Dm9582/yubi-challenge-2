@@ -21,3 +21,6 @@ Thumbs.db
 # Temporary benchmark/report outputs
 reports/*.tmp
 reports/.ipynb_checkpoints/
+
+.vercel
+.env*

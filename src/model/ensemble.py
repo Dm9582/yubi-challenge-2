@@ -14,8 +14,8 @@ conformal prediction.
 from __future__ import annotations
 
 import pickle
-from dataclasses import dataclass, field
-from pathlib import Path
+from dataclasses import asdict, dataclass, field
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 import numpy as np
@@ -25,7 +25,13 @@ from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupKFold
 
 from ..calibration.conformal import ConformalCalibrator
-from ..config import AppConfig, set_global_seed
+from ..config import (
+    AbstentionConfig,
+    AppConfig,
+    CalibrationConfig,
+    ModelConfig,
+    set_global_seed,
+)
 from ..data.loader import MarketData
 from .features import FEATURE_NAMES, FeatureBuilder, FeatureFrame
 from .gbm import SpreadGBM
@@ -63,6 +69,51 @@ class ModelBundle:
     regime_threshold_bps: float = float("inf")
     regime_fallback: str = "comparables"
     version: str = MODEL_VERSION
+
+    def __getstate__(self) -> dict[str, Any]:
+        """Serialize the config without platform-specific Path objects.
+
+        A pickle written on Windows otherwise embeds ``WindowsPath`` and cannot
+        be loaded on Linux (or vice versa).  Only the model/calibration policy
+        fields are needed at inference time; filesystem paths are retained as
+        plain strings for provenance.
+        """
+
+        state = dict(self.__dict__)
+        config = self.config
+        state["config"] = {
+            "seed": config.seed,
+            "as_of": config.as_of,
+            "lookback_days": config.lookback_days,
+            "data_dir": str(config.data_dir),
+            "stress_dir": str(config.stress_dir),
+            "reports_dir": str(config.reports_dir),
+            "model": asdict(config.model),
+            "calibration": asdict(config.calibration),
+            "abstention": asdict(config.abstention),
+            "api_host": config.api_host,
+            "api_port": config.api_port,
+        }
+        return state
+
+    def __setstate__(self, state: dict[str, Any]) -> None:
+        config = state.get("config")
+        if isinstance(config, dict):
+            state = dict(state)
+            state["config"] = AppConfig(
+                seed=int(config["seed"]),
+                as_of=str(config["as_of"]),
+                lookback_days=int(config["lookback_days"]),
+                data_dir=Path(str(config["data_dir"])),
+                stress_dir=Path(str(config["stress_dir"])),
+                reports_dir=Path(str(config["reports_dir"])),
+                model=ModelConfig(**config["model"]),
+                calibration=CalibrationConfig(**config["calibration"]),
+                abstention=AbstentionConfig(**config["abstention"]),
+                api_host=str(config["api_host"]),
+                api_port=int(config["api_port"]),
+            )
+        self.__dict__.update(state)
 
     def correct_spread(self, raw_spread: np.ndarray | float) -> np.ndarray:
         values = self.point_intercept + self.point_slope * np.asarray(raw_spread, dtype=float)
@@ -302,9 +353,26 @@ def save_bundle(bundle: ModelBundle, path: str | Path) -> None:
         pickle.dump(bundle, handle, protocol=pickle.HIGHEST_PROTOCOL)
 
 
+class _PortableUnpickler(pickle.Unpickler):
+    """Read artifacts written on a different OS path flavour.
+
+    Older bundles may contain ``WindowsPath``/``PosixPath`` objects.  Mapping
+    them to their pure-path counterparts keeps those artifacts readable on any
+    host; newly saved bundles use the path-free ``ModelBundle.__getstate__``.
+    """
+
+    def find_class(self, module: str, name: str) -> Any:
+        if module == "pathlib":
+            if name == "WindowsPath":
+                return PureWindowsPath
+            if name == "PosixPath":
+                return PurePosixPath
+        return super().find_class(module, name)
+
+
 def load_bundle(path: str | Path) -> ModelBundle:
     with Path(path).open("rb") as handle:
-        bundle = pickle.load(handle)
+        bundle = _PortableUnpickler(handle).load()
     if not isinstance(bundle, ModelBundle):
         raise TypeError("artifact does not contain a ModelBundle")
     return bundle
