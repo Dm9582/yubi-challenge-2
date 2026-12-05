@@ -1,0 +1,1435 @@
+{
+  "generated_at_utc": "2026-12-05T04:10:47.258070+00:00",
+  "as_of": "2025-01-15",
+  "seed": 42,
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ram_gb": 15.68,
+    "python": "3.11.15",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.5.2",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "42"
+    }
+  },
+  "config": {
+    "seed": 42,
+    "as_of": "2025-01-15",
+    "lookback_days": 365,
+    "data_dir": "C:\\Users\\Dhruv\\yubi-challenge-2\\data\\sample",
+    "stress_dir": "C:\\Users\\Dhruv\\yubi-challenge-2\\data\\stress",
+    "reports_dir": "C:\\Users\\Dhruv\\yubi-challenge-2\\reports",
+    "model": {
+      "n_splits": 5,
+      "gbm_max_iter": 300,
+      "gbm_learning_rate": 0.05,
+      "gbm_max_depth": 6,
+      "gbm_min_samples_leaf": 20,
+      "gbm_l2": 1.0,
+      "meta_alpha": 1.0,
+      "structural_alpha": 1.0,
+      "sigma_max_iter": 120,
+      "quantile_max_iter": 180,
+      "min_spread_bps": -150.0,
+      "max_spread_bps": 5000.0,
+      "comparable_max_age_days": 365,
+      "comparable_top_k": 40,
+      "comparable_staleness_halflife_days": 120.0
+    },
+    "calibration": {
+      "levels": [
+        0.5,
+        0.8,
+        0.9,
+        0.95
+      ],
+      "min_group_size": 20,
+      "aci_gamma": 0.02,
+      "aci_alpha_min": 0.01,
+      "aci_alpha_max": 0.4
+    },
+    "abstention": {
+      "max_interval_width_bps": 900.0,
+      "ood_threshold": 4.0,
+      "max_sigma_bps": 450.0
+    },
+    "api_host": "0.0.0.0",
+    "api_port": 8000
+  },
+  "dataset": {
+    "sample_issuers": 360,
+    "sample_instruments": 774,
+    "sample_trades": 2782,
+    "test_instruments": 179,
+    "stress_issuers": 200,
+    "stress_instruments": 439,
+    "stress_trades": 461
+  },
+  "train": {
+    "load_seconds": 0.5573746999725699,
+    "train_seconds": 13.133278300054371,
+    "calibrate_seconds": 0.24042649997863919,
+    "n_train_rows": 1483,
+    "n_train_issuers": 174,
+    "n_calibration_instruments": 174,
+    "model": {
+      "n_trade_rows": 1483,
+      "n_instruments": 355,
+      "n_issuers": 174,
+      "target_mean_bps": 180.83847925080303,
+      "target_std_bps": 96.60382289015533,
+      "oof_mae_bps": 21.43433117459369,
+      "oof_r2": 0.9028867450378002,
+      "cv_folds": 5,
+      "cv_groups_disjoint": true,
+      "sigma_median_bps": 42.68558840902577,
+      "market_level_median_bps": 157.04114778389544,
+      "market_level_p99_bps": 184.53442960161297,
+      "market_level_max_bps": 186.3302756095632,
+      "regime_fallback": "comparables"
+    },
+    "point_calibration": {
+      "intercept_bps": 2.082485620080083,
+      "slope": 0.8964954515772576,
+      "method": "huber",
+      "n_fit": 174,
+      "folds": 2,
+      "calib_mae_raw_bps": 27.612132325679017,
+      "calib_mae_corrected_bps": 19.03549431582395,
+      "calib_mae_crossfit_bps": 19.943125135747625,
+      "fallback": false
+    },
+    "rss_mb": 163.98046875
+  },
+  "test": {
+    "n": 179,
+    "point": {
+      "n": 179,
+      "spread_mae_bps": 20.83382955172657,
+      "spread_rmse_bps": 34.92664372159661,
+      "spread_r2": 0.8739846122145873,
+      "yield_mae_bps": 20.833829535166966,
+      "price_mae": 0.6340428141976244,
+      "price_rmse": 0.9568198156512259,
+      "price_mape_pct": 0.666703680607549
+    },
+    "intervals": {
+      "50": {
+        "nominal": 0.5,
+        "coverage": {
+          "n": 179,
+          "coverage": 0.5754189944134078,
+          "wilson_low": 0.502171045833105,
+          "wilson_high": 0.6454977560150521,
+          "p_value": 0.9819649195195185,
+          "passes": true
+        },
+        "mean_width_bps": 29.560682932793,
+        "mean_interval_score": 73.34758883377424,
+        "pinball_lower": 10.347815056720137,
+        "pinball_upper": 7.989082151723423,
+        "crps_gaussian_proxy": 16.66770205605553,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 45,
+            "coverage": 0.6,
+            "wilson_low": 0.4545159420914473,
+            "wilson_high": 0.7297532055204246,
+            "p_value": 0.9324217745771648,
+            "passes": true
+          },
+          {
+            "group": "AAA_AA",
+            "n": 72,
+            "coverage": 0.4861111111111111,
+            "wilson_low": 0.3743248074300839,
+            "wilson_high": 0.5993044408980104,
+            "p_value": 0.4531471623515405,
+            "passes": true
+          },
+          {
+            "group": "BB",
+            "n": 19,
+            "coverage": 0.6842105263157895,
+            "wilson_low": 0.4601001017506463,
+            "wilson_high": 0.846358289955714,
+            "p_value": 0.9682159423828125,
+            "passes": true
+          },
+          {
+            "group": "BBB",
+            "n": 43,
+            "coverage": 0.6511627906976745,
+            "wilson_low": 0.501715070970981,
+            "wilson_high": 0.775816012510369,
+            "p_value": 0.9842302513234245,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 40,
+            "coverage": 0.575,
+            "wilson_low": 0.42194800436059987,
+            "wilson_high": 0.7149083147518411,
+            "p_value": 0.8659063744726154,
+            "passes": true
+          },
+          {
+            "group": "LIQUID",
+            "n": 139,
+            "coverage": 0.5755395683453237,
+            "wilson_low": 0.49242658902567527,
+            "wilson_high": 0.6545894063146177,
+            "p_value": 0.9691753287445781,
+            "passes": true
+          }
+        ]
+      },
+      "80": {
+        "nominal": 0.8,
+        "coverage": {
+          "n": 179,
+          "coverage": 0.8659217877094972,
+          "wilson_low": 0.8082489972486016,
+          "wilson_high": 0.9082181524591237,
+          "p_value": 0.9917175723096201,
+          "passes": true
+        },
+        "mean_width_bps": 76.90606578796276,
+        "mean_interval_score": 130.89000656361833,
+        "pinball_lower": 8.123087444274088,
+        "pinball_upper": 4.96591321208774,
+        "crps_gaussian_proxy": 16.66770205605553,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 45,
+            "coverage": 0.8444444444444444,
+            "wilson_low": 0.712158094887512,
+            "wilson_high": 0.9225467468867133,
+            "p_value": 0.8231829869240918,
+            "passes": true
+          },
+          {
+            "group": "AAA_AA",
+            "n": 72,
+            "coverage": 0.7777777777777778,
+            "wilson_low": 0.6690882726433144,
+            "wilson_high": 0.8583267607947987,
+            "p_value": 0.3630989833966007,
+            "passes": true
+          },
+          {
+            "group": "BB",
+            "n": 19,
+            "coverage": 1.0,
+            "wilson_low": 0.8318156346315496,
+            "wilson_high": 1.0,
+            "p_value": 1.0,
+            "passes": true
+          },
+          {
+            "group": "BBB",
+            "n": 43,
+            "coverage": 0.9767441860465116,
+            "wilson_low": 0.8794073213878312,
+            "wilson_high": 0.9958830188225801,
+            "p_value": 0.9999319435266159,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 40,
+            "coverage": 0.925,
+            "wilson_low": 0.8013546984090248,
+            "wilson_high": 0.9741644432281419,
+            "p_value": 0.9920578627251851,
+            "passes": true
+          },
+          {
+            "group": "LIQUID",
+            "n": 139,
+            "coverage": 0.8489208633093526,
+            "wilson_low": 0.7800613714313396,
+            "wilson_high": 0.8990125118071568,
+            "p_value": 0.9432959853878381,
+            "passes": true
+          }
+        ]
+      },
+      "90": {
+        "nominal": 0.9,
+        "coverage": {
+          "n": 179,
+          "coverage": 0.9106145251396648,
+          "wilson_low": 0.8597428073937396,
+          "wilson_high": 0.9442317804462268,
+          "p_value": 0.717715908108821,
+          "passes": true
+        },
+        "mean_width_bps": 111.48465973573806,
+        "mean_interval_score": 178.004695644173,
+        "pinball_lower": 5.585824785952569,
+        "pinball_upper": 3.314409996256084,
+        "crps_gaussian_proxy": 16.66770205605553,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 45,
+            "coverage": 0.8888888888888888,
+            "wilson_low": 0.7650062450910905,
+            "wilson_high": 0.9515959956217445,
+            "p_value": 0.4728621290269764,
+            "passes": true
+          },
+          {
+            "group": "AAA_AA",
+            "n": 72,
+            "coverage": 0.8611111111111112,
+            "wilson_low": 0.7628660215842661,
+            "wilson_high": 0.922773521885281,
+            "p_value": 0.17991545331075315,
+            "passes": true
+          },
+          {
+            "group": "BB",
+            "n": 19,
+            "coverage": 1.0,
+            "wilson_low": 0.8318156346315496,
+            "wilson_high": 1.0,
+            "p_value": 1.0,
+            "passes": true
+          },
+          {
+            "group": "BBB",
+            "n": 43,
+            "coverage": 0.9767441860465116,
+            "wilson_low": 0.8794073213878312,
+            "wilson_high": 0.9958830188225801,
+            "p_value": 0.9892247363356942,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 40,
+            "coverage": 0.975,
+            "wilson_low": 0.8711834051199223,
+            "wilson_high": 0.9955732825922052,
+            "p_value": 0.9852191170585654,
+            "passes": true
+          },
+          {
+            "group": "LIQUID",
+            "n": 139,
+            "coverage": 0.8920863309352518,
+            "wilson_low": 0.8295776275783517,
+            "wilson_high": 0.9335053958545978,
+            "p_value": 0.4182937187569208,
+            "passes": true
+          }
+        ]
+      },
+      "95": {
+        "nominal": 0.95,
+        "coverage": {
+          "n": 179,
+          "coverage": 0.9553072625698324,
+          "wilson_low": 0.9142995722754954,
+          "wilson_high": 0.9771824536967124,
+          "p_value": 0.676154390917828,
+          "passes": true
+        },
+        "mean_width_bps": 178.97075739846977,
+        "mean_interval_score": 225.11068240164337,
+        "pinball_lower": 3.1383941776693534,
+        "pinball_upper": 2.489372882371736,
+        "crps_gaussian_proxy": 16.66770205605553,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 45,
+            "coverage": 0.8888888888888888,
+            "wilson_low": 0.7650062450910905,
+            "wilson_high": 0.9515959956217445,
+            "p_value": 0.07292739871651778,
+            "passes": false
+          },
+          {
+            "group": "AAA_AA",
+            "n": 72,
+            "coverage": 0.9722222222222222,
+            "wilson_low": 0.9042564183109327,
+            "wilson_high": 0.9923491385338594,
+            "p_value": 0.8807694980870397,
+            "passes": true
+          },
+          {
+            "group": "BB",
+            "n": 19,
+            "coverage": 1.0,
+            "wilson_low": 0.8318156346315496,
+            "wilson_high": 1.0,
+            "p_value": 1.0,
+            "passes": true
+          },
+          {
+            "group": "BBB",
+            "n": 43,
+            "coverage": 0.9767441860465116,
+            "wilson_low": 0.8794073213878312,
+            "wilson_high": 0.9958830188225801,
+            "p_value": 0.8898168897649947,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 40,
+            "coverage": 1.0,
+            "wilson_low": 0.9123754607496077,
+            "wilson_high": 1.0,
+            "p_value": 1.0,
+            "passes": true
+          },
+          {
+            "group": "LIQUID",
+            "n": 139,
+            "coverage": 0.9424460431654677,
+            "wilson_low": 0.8905422354788564,
+            "wilson_high": 0.9705514515142886,
+            "p_value": 0.3936100520159211,
+            "passes": true
+          }
+        ]
+      }
+    },
+    "reliability_curve": [
+      {
+        "nominal": 0.5,
+        "empirical": 0.5754189944134078,
+        "n": 179
+      },
+      {
+        "nominal": 0.8,
+        "empirical": 0.8659217877094972,
+        "n": 179
+      },
+      {
+        "nominal": 0.9,
+        "empirical": 0.9106145251396648,
+        "n": 179
+      },
+      {
+        "nominal": 0.95,
+        "empirical": 0.9553072625698324,
+        "n": 179
+      }
+    ],
+    "baselines": {
+      "matrix_rating_tenor": {
+        "mae_bps": 38.883177986129965,
+        "rmse_bps": 47.90753734229263,
+        "r2": 0.7629076367176306,
+        "recalibrated": true
+      },
+      "last_trade_fallback_matrix": {
+        "mae_bps": 25.271414902013834,
+        "rmse_bps": 40.04485291726234,
+        "r2": 0.8343454848211757,
+        "recalibrated": true
+      },
+      "comparables_only": {
+        "mae_bps": 39.154010604612736,
+        "rmse_bps": 50.52582326266117,
+        "r2": 0.7362838849757741,
+        "recalibrated": true
+      },
+      "structural_only": {
+        "mae_bps": 27.246343538137605,
+        "rmse_bps": 37.923862986482575,
+        "r2": 0.851428670469035,
+        "recalibrated": true
+      },
+      "gbm_only": {
+        "mae_bps": 21.25689186292232,
+        "rmse_bps": 34.75917684502091,
+        "r2": 0.8751901566166526,
+        "recalibrated": true
+      },
+      "ensemble": {
+        "mae_bps": 20.83382955172657,
+        "rmse_bps": 34.92664372159661,
+        "r2": 0.8739846122145873,
+        "recalibrated": false
+      }
+    },
+    "interval_comparison_90": {
+      "conformal_normalized": {
+        "coverage": {
+          "n": 179,
+          "coverage": 0.9106145251396648,
+          "wilson_low": 0.8597428073937396,
+          "wilson_high": 0.9442317804462268,
+          "p_value": 0.717715908108821,
+          "passes": true
+        },
+        "mean_width_bps": 111.48465973573806,
+        "mean_interval_score": 178.004695644173,
+        "pinball_lower": 5.585824785952569,
+        "pinball_upper": 3.314409996256084
+      },
+      "conformal_plain": {
+        "coverage": {
+          "n": 179,
+          "coverage": 0.9162011173184358,
+          "wilson_low": 0.8663519309871665,
+          "wilson_high": 0.9485610866193303,
+          "p_value": 0.7990255920472638,
+          "passes": true
+        },
+        "mean_width_bps": 120.154696061153,
+        "mean_interval_score": 201.95733484397448,
+        "pinball_lower": 6.589522510888177,
+        "pinball_upper": 3.5083442313105513
+      },
+      "gaussian_ensemble": {
+        "coverage": {
+          "n": 179,
+          "coverage": 0.770949720670391,
+          "wilson_low": 0.7040802949367589,
+          "wilson_high": 0.8264335487399536,
+          "p_value": 3.6476893373502967e-07,
+          "passes": false
+        },
+        "mean_width_bps": 52.94915823702615,
+        "mean_interval_score": 197.98398927480605,
+        "pinball_lower": 7.380799687976401,
+        "pinball_upper": 2.5183997757639025
+      },
+      "quantile_gbm_90": {
+        "coverage": {
+          "n": 179,
+          "coverage": 0.8379888268156425,
+          "wilson_low": 0.7770089904465828,
+          "wilson_high": 0.8847660104284917,
+          "p_value": 0.006488781580558785,
+          "passes": false
+        },
+        "mean_width_bps": 85.09453642852823,
+        "mean_interval_score": 188.03678981069052,
+        "pinball_lower": 6.7990451746059355,
+        "pinball_upper": 2.6027943159285907
+      }
+    },
+    "confidence": {
+      "high": 179,
+      "low": 0,
+      "abstain_rate": 0.0
+    },
+    "selective_risk": [
+      {
+        "retained_fraction": 0.5,
+        "n": 90,
+        "mae_bps": 12.690293623871275,
+        "max_error_bps": 126.62171595501596
+      },
+      {
+        "retained_fraction": 0.6,
+        "n": 108,
+        "mae_bps": 13.849620783079438,
+        "max_error_bps": 126.62171595501596
+      },
+      {
+        "retained_fraction": 0.7,
+        "n": 126,
+        "mae_bps": 15.987283614713673,
+        "max_error_bps": 126.62171595501596
+      },
+      {
+        "retained_fraction": 0.8,
+        "n": 144,
+        "mae_bps": 16.72993208177117,
+        "max_error_bps": 126.62171595501596
+      },
+      {
+        "retained_fraction": 0.9,
+        "n": 162,
+        "mae_bps": 19.652782114729817,
+        "max_error_bps": 131.66372671034563
+      },
+      {
+        "retained_fraction": 0.95,
+        "n": 171,
+        "mae_bps": 20.10308848025508,
+        "max_error_bps": 131.66372671034563
+      },
+      {
+        "retained_fraction": 1.0,
+        "n": 179,
+        "mae_bps": 20.83382955172657,
+        "max_error_bps": 131.66372671034563
+      }
+    ],
+    "regime": {
+      "shift_count": 0,
+      "shift_share": 0.0,
+      "point_sources": {
+        "ensemble": 179
+      }
+    },
+    "worst_instruments": [
+      {
+        "instrument_id": "INS00468",
+        "rating": "AAA",
+        "sector": "Energy",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 230.62509065224563,
+        "true_spread_bps": 98.9613639419,
+        "sigma_bps": 24.503963865994244,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00151",
+        "rating": "AA",
+        "sector": "Utilities",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 224.50143647851596,
+        "true_spread_bps": 97.8797205235,
+        "sigma_bps": 10.960228506821794,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00271",
+        "rating": "A",
+        "sector": "Industrials",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 277.36343933571555,
+        "true_spread_bps": 159.8421011519,
+        "sigma_bps": 23.225918694228316,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00051",
+        "rating": "AAA",
+        "sector": "Utilities",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 251.29252871187742,
+        "true_spread_bps": 137.5364368755,
+        "sigma_bps": 21.032238272426035,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00333",
+        "rating": "AA",
+        "sector": "Technology",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 266.07492149694593,
+        "true_spread_bps": 153.6704864315,
+        "sigma_bps": 22.943717199862142,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00552",
+        "rating": "AA",
+        "sector": "Energy",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 268.4414335777236,
+        "true_spread_bps": 159.1667428266,
+        "sigma_bps": 38.2437502128629,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00324",
+        "rating": "AAA",
+        "sector": "Energy",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 241.99181993858582,
+        "true_spread_bps": 134.1974480361,
+        "sigma_bps": 17.155770978961527,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00141",
+        "rating": "A",
+        "sector": "Financials",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 243.62115818623298,
+        "true_spread_bps": 140.4281972154,
+        "sigma_bps": 11.069639918253046,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00501",
+        "rating": "A",
+        "sector": "Financials",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 279.30803526499045,
+        "true_spread_bps": 176.4115195013,
+        "sigma_bps": 17.830132526817696,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00071",
+        "rating": "AAA",
+        "sector": "Utilities",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 259.279773490387,
+        "true_spread_bps": 160.5610697736,
+        "sigma_bps": 23.329928222977372,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00758",
+        "rating": "A",
+        "sector": "Technology",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 280.8956976492943,
+        "true_spread_bps": 192.2450661178,
+        "sigma_bps": 14.777314072476376,
+        "confidence": "HIGH",
+        "abstain": false
+      },
+      {
+        "instrument_id": "INS00170",
+        "rating": "A",
+        "sector": "Utilities",
+        "liquidity_bucket": "LIQUID",
+        "spread_bps": 234.66344050754938,
+        "true_spread_bps": 147.4225031164,
+        "sigma_bps": 16.07610790312658,
+        "confidence": "HIGH",
+        "abstain": false
+      }
+    ]
+  },
+  "stress": {
+    "n": 439,
+    "point": {
+      "n": 439,
+      "spread_mae_bps": 99.36286648706698,
+      "spread_rmse_bps": 144.67034186482238,
+      "spread_r2": 0.7752805188412211,
+      "yield_mae_bps": 99.36286648116268,
+      "price_mae": 3.1570065807414185,
+      "price_rmse": 4.363768099365937,
+      "price_mape_pct": 4.440831280278858
+    },
+    "intervals": {
+      "50": {
+        "nominal": 0.5,
+        "coverage": {
+          "n": 439,
+          "coverage": 0.23462414578587698,
+          "wilson_low": 0.19739021826308895,
+          "wilson_high": 0.27646228339890483,
+          "p_value": 3.365683775027682e-30,
+          "passes": false
+        },
+        "mean_width_bps": 66.20667456843977,
+        "mean_interval_score": 349.50414210034853,
+        "pinball_lower": 40.88720439217848,
+        "pinball_upper": 46.488831132908636,
+        "crps_gaussian_proxy": 83.58333346745067,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 136,
+            "coverage": 0.2867647058823529,
+            "wilson_low": 0.21743611719676445,
+            "wilson_high": 0.3678089028830972,
+            "p_value": 3.505655054032e-07,
+            "passes": false
+          },
+          {
+            "group": "AAA_AA",
+            "n": 160,
+            "coverage": 0.2,
+            "wilson_low": 0.14538182327188184,
+            "wilson_high": 0.2686863987181377,
+            "p_value": 4.210985711813546e-15,
+            "passes": false
+          },
+          {
+            "group": "BB",
+            "n": 69,
+            "coverage": 0.07246376811594203,
+            "wilson_low": 0.03134730921766905,
+            "wilson_high": 0.15867597418082852,
+            "p_value": 2.0596154989838134e-14,
+            "passes": false
+          },
+          {
+            "group": "BBB",
+            "n": 74,
+            "coverage": 0.36486486486486486,
+            "wilson_low": 0.2643839969334518,
+            "wilson_high": 0.4786839770033634,
+            "p_value": 0.01325841627534241,
+            "passes": false
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 323,
+            "coverage": 0.23839009287925697,
+            "wilson_low": 0.19516745443985667,
+            "wilson_high": 0.28776250306861223,
+            "p_value": 4.863774589243207e-22,
+            "passes": false
+          },
+          {
+            "group": "LIQUID",
+            "n": 116,
+            "coverage": 0.22413793103448276,
+            "wilson_low": 0.15779657235553665,
+            "wilson_high": 0.3081651638028591,
+            "p_value": 9.47320328378019e-10,
+            "passes": false
+          }
+        ]
+      },
+      "80": {
+        "nominal": 0.8,
+        "coverage": {
+          "n": 439,
+          "coverage": 0.55125284738041,
+          "wilson_low": 0.5044818784219347,
+          "wilson_high": 0.597134591214161,
+          "p_value": 5.492914073695161e-32,
+          "passes": false
+        },
+        "mean_width_bps": 204.36277000981877,
+        "mean_interval_score": 514.7897295751762,
+        "pinball_lower": 26.32863947063604,
+        "pinball_upper": 25.150333486881568,
+        "crps_gaussian_proxy": 83.58333346745067,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 136,
+            "coverage": 0.6176470588235294,
+            "wilson_low": 0.5338050376414222,
+            "wilson_high": 0.6950252961076197,
+            "p_value": 7.301182153905717e-07,
+            "passes": false
+          },
+          {
+            "group": "AAA_AA",
+            "n": 160,
+            "coverage": 0.4,
+            "wilson_low": 0.32729281207468736,
+            "wilson_high": 0.47739659525531913,
+            "p_value": 2.229287915279526e-28,
+            "passes": false
+          },
+          {
+            "group": "BB",
+            "n": 69,
+            "coverage": 0.4492753623188406,
+            "wilson_low": 0.3376866594343888,
+            "wilson_high": 0.5662144080874668,
+            "p_value": 1.3473109524793268e-10,
+            "passes": false
+          },
+          {
+            "group": "BBB",
+            "n": 74,
+            "coverage": 0.8513513513513513,
+            "wilson_low": 0.7531029907801314,
+            "wilson_high": 0.9149202769841487,
+            "p_value": 0.8980100669046491,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 323,
+            "coverage": 0.6253869969040248,
+            "wilson_low": 0.571417446234439,
+            "wilson_high": 0.6764090238354663,
+            "p_value": 3.263175558817136e-13,
+            "passes": false
+          },
+          {
+            "group": "LIQUID",
+            "n": 116,
+            "coverage": 0.3448275862068966,
+            "wilson_low": 0.2645561947174846,
+            "wilson_high": 0.4350472818716131,
+            "p_value": 2.5436984266223616e-26,
+            "passes": false
+          }
+        ]
+      },
+      "90": {
+        "nominal": 0.9,
+        "coverage": {
+          "n": 439,
+          "coverage": 0.7061503416856492,
+          "wilson_low": 0.6618972675104482,
+          "wilson_high": 0.7468267548036251,
+          "p_value": 1.0540040858715607e-29,
+          "passes": false
+        },
+        "mean_width_bps": 271.84130712550785,
+        "mean_interval_score": 673.3705463556315,
+        "pinball_lower": 15.982988971097598,
+        "pinball_upper": 17.68553834668398,
+        "crps_gaussian_proxy": 83.58333346745067,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 136,
+            "coverage": 0.7941176470588235,
+            "wilson_low": 0.7185348706811319,
+            "wilson_high": 0.8535409636914724,
+            "p_value": 0.00017348030282948629,
+            "passes": false
+          },
+          {
+            "group": "AAA_AA",
+            "n": 160,
+            "coverage": 0.59375,
+            "wilson_low": 0.5163154555128467,
+            "wilson_high": 0.666788225115272,
+            "p_value": 2.9604614891911723e-24,
+            "passes": false
+          },
+          {
+            "group": "BB",
+            "n": 69,
+            "coverage": 0.5507246376811594,
+            "wilson_low": 0.43378559191253313,
+            "wilson_high": 0.6623133405656112,
+            "p_value": 8.35387081167689e-14,
+            "passes": false
+          },
+          {
+            "group": "BBB",
+            "n": 74,
+            "coverage": 0.9324324324324325,
+            "wilson_low": 0.8513861389507532,
+            "wilson_high": 0.9707963444514379,
+            "p_value": 0.873849020885066,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 323,
+            "coverage": 0.7554179566563467,
+            "wilson_low": 0.7057184517228994,
+            "wilson_high": 0.7991132465676485,
+            "p_value": 5.785781992546845e-14,
+            "passes": false
+          },
+          {
+            "group": "LIQUID",
+            "n": 116,
+            "coverage": 0.5689655172413793,
+            "wilson_low": 0.47806242360837425,
+            "wilson_high": 0.6554471423520268,
+            "p_value": 2.2838362066414524e-20,
+            "passes": false
+          }
+        ]
+      },
+      "95": {
+        "nominal": 0.95,
+        "coverage": {
+          "n": 439,
+          "coverage": 0.8952164009111617,
+          "wilson_low": 0.8630565464393051,
+          "wilson_high": 0.9205193416434766,
+          "p_value": 2.48733947077823e-06,
+          "passes": false
+        },
+        "mean_width_bps": 422.4250943724425,
+        "mean_interval_score": 731.0392260560744,
+        "pinball_lower": 8.482520683484438,
+        "pinball_upper": 9.793459967917439,
+        "crps_gaussian_proxy": 83.58333346745067,
+        "coverage_by_rating": [
+          {
+            "group": "A",
+            "n": 136,
+            "coverage": 0.9338235294117647,
+            "wilson_low": 0.8790146274860106,
+            "wilson_high": 0.9647972282135809,
+            "p_value": 0.24126889697863846,
+            "passes": true
+          },
+          {
+            "group": "AAA_AA",
+            "n": 160,
+            "coverage": 0.85625,
+            "wilson_low": 0.793529970004945,
+            "wilson_high": 0.9022640163819067,
+            "p_value": 5.457956800811998e-06,
+            "passes": false
+          },
+          {
+            "group": "BB",
+            "n": 69,
+            "coverage": 0.8115942028985508,
+            "wilson_low": 0.7038684285696075,
+            "wilson_high": 0.886453585224708,
+            "p_value": 3.361857112375956e-05,
+            "passes": false
+          },
+          {
+            "group": "BBB",
+            "n": 74,
+            "coverage": 0.9864864864864865,
+            "wilson_low": 0.9273446957024043,
+            "wilson_high": 0.9976105981250607,
+            "p_value": 0.9775329117411815,
+            "passes": true
+          }
+        ],
+        "coverage_by_liquidity": [
+          {
+            "group": "ILLIQUID",
+            "n": 323,
+            "coverage": 0.9256965944272446,
+            "wilson_low": 0.8918229703589853,
+            "wilson_high": 0.9495631934585949,
+            "p_value": 0.03607288525682757,
+            "passes": true
+          },
+          {
+            "group": "LIQUID",
+            "n": 116,
+            "coverage": 0.8103448275862069,
+            "wilson_low": 0.7295059337062212,
+            "wilson_high": 0.8712871131155834,
+            "p_value": 6.767067514921692e-08,
+            "passes": false
+          }
+        ]
+      }
+    },
+    "reliability_curve": [
+      {
+        "nominal": 0.5,
+        "empirical": 0.23462414578587698,
+        "n": 439
+      },
+      {
+        "nominal": 0.8,
+        "empirical": 0.55125284738041,
+        "n": 439
+      },
+      {
+        "nominal": 0.9,
+        "empirical": 0.7061503416856492,
+        "n": 439
+      },
+      {
+        "nominal": 0.95,
+        "empirical": 0.8952164009111617,
+        "n": 439
+      }
+    ],
+    "baselines": {
+      "matrix_rating_tenor": {
+        "mae_bps": 288.2303411124222,
+        "rmse_bps": 353.8086545824071,
+        "r2": -0.344059862965423,
+        "recalibrated": true
+      },
+      "last_trade_fallback_matrix": {
+        "mae_bps": 194.39586581721633,
+        "rmse_bps": 309.8737157817494,
+        "r2": -0.030982249017717844,
+        "recalibrated": true
+      },
+      "comparables_only": {
+        "mae_bps": 99.36286648706698,
+        "rmse_bps": 144.67034186482238,
+        "r2": 0.7752805188412211,
+        "recalibrated": true
+      },
+      "structural_only": {
+        "mae_bps": 124.5275488256383,
+        "rmse_bps": 204.36820382172036,
+        "r2": 0.5515558489881974,
+        "recalibrated": true
+      },
+      "gbm_only": {
+        "mae_bps": 206.0784532070172,
+        "rmse_bps": 310.18814409886414,
+        "r2": -0.033075582297620754,
+        "recalibrated": true
+      },
+      "ensemble": {
+        "mae_bps": 99.36286648706698,
+        "rmse_bps": 144.67034186482238,
+        "r2": 0.7752805188412211,
+        "recalibrated": false
+      }
+    },
+    "interval_comparison_90": {
+      "conformal_normalized": {
+        "coverage": {
+          "n": 439,
+          "coverage": 0.7061503416856492,
+          "wilson_low": 0.6618972675104482,
+          "wilson_high": 0.7468267548036251,
+          "p_value": 1.0540040858715607e-29,
+          "passes": false
+        },
+        "mean_width_bps": 271.84130712550785,
+        "mean_interval_score": 673.3705463556315,
+        "pinball_lower": 15.982988971097603,
+        "pinball_upper": 17.68553834668398
+      },
+      "conformal_plain": {
+        "coverage": {
+          "n": 439,
+          "coverage": 0.5193621867881549,
+          "wilson_low": 0.47265931768246944,
+          "wilson_high": 0.5657291264022779,
+          "p_value": 1.6310081356996232e-91,
+          "passes": false
+        },
+        "mean_width_bps": 153.60287425774706,
+        "mean_interval_score": 1045.856237250962,
+        "pinball_lower": 17.4331610037996,
+        "pinball_upper": 34.859650858748495
+      },
+      "gaussian_ensemble": {
+        "coverage": {
+          "n": 439,
+          "coverage": 0.3712984054669704,
+          "wilson_low": 0.32740070016817724,
+          "wilson_high": 0.41742905385673823,
+          "p_value": 8.523859464304949e-160,
+          "passes": false
+        },
+        "mean_width_bps": 122.14845333186628,
+        "mean_interval_score": 1162.5420422998359,
+        "pinball_lower": 23.698141689243652,
+        "pinball_upper": 34.428960425748144
+      },
+      "quantile_gbm_90": {
+        "coverage": {
+          "n": 439,
+          "coverage": 0.5056947608200456,
+          "wilson_low": 0.45907882221373925,
+          "wilson_high": 0.552211896634716,
+          "p_value": 4.113519259537717e-97,
+          "passes": false
+        },
+        "mean_width_bps": 285.7655828716857,
+        "mean_interval_score": 1478.1712327945656,
+        "pinball_lower": 16.02613289346322,
+        "pinball_upper": 57.88242874626504
+      }
+    },
+    "confidence": {
+      "high": 0,
+      "low": 439,
+      "abstain_rate": 1.0
+    },
+    "selective_risk": [
+      {
+        "retained_fraction": 0.5,
+        "n": 220,
+        "mae_bps": 63.630854132794525,
+        "max_error_bps": 239.43699797082672
+      },
+      {
+        "retained_fraction": 0.6,
+        "n": 264,
+        "mae_bps": 66.19395821003951,
+        "max_error_bps": 239.43699797082672
+      },
+      {
+        "retained_fraction": 0.7,
+        "n": 308,
+        "mae_bps": 71.66517121285902,
+        "max_error_bps": 616.8332780978386
+      },
+      {
+        "retained_fraction": 0.8,
+        "n": 352,
+        "mae_bps": 74.71981288820793,
+        "max_error_bps": 616.8332780978386
+      },
+      {
+        "retained_fraction": 0.9,
+        "n": 396,
+        "mae_bps": 87.23330617585827,
+        "max_error_bps": 616.8332780978386
+      },
+      {
+        "retained_fraction": 0.95,
+        "n": 418,
+        "mae_bps": 93.40421462616473,
+        "max_error_bps": 616.8332780978386
+      },
+      {
+        "retained_fraction": 1.0,
+        "n": 439,
+        "mae_bps": 99.36286648706698,
+        "max_error_bps": 616.8332780978386
+      }
+    ],
+    "regime": {
+      "shift_count": 439,
+      "shift_share": 1.0,
+      "point_sources": {
+        "comparables_regime_fallback": 439
+      }
+    },
+    "worst_instruments": [
+      {
+        "instrument_id": "INS00036",
+        "rating": "BB",
+        "sector": "Telecom",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 569.5048293536614,
+        "true_spread_bps": 1186.3381074515,
+        "sigma_bps": 42.55863694476676,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00407",
+        "rating": "BB",
+        "sector": "Healthcare",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 544.6321551272599,
+        "true_spread_bps": 1116.513219176,
+        "sigma_bps": 52.837123140078006,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00194",
+        "rating": "BB",
+        "sector": "Consumer",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 552.3016100352509,
+        "true_spread_bps": 1093.9882629936,
+        "sigma_bps": 50.32091135787435,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00408",
+        "rating": "BB",
+        "sector": "Healthcare",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 605.5181430893388,
+        "true_spread_bps": 1132.7051595092,
+        "sigma_bps": 40.30825907881118,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00377",
+        "rating": "BB",
+        "sector": "Consumer",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 556.2281075710276,
+        "true_spread_bps": 1074.1549631976,
+        "sigma_bps": 45.168935018052125,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00242",
+        "rating": "BB",
+        "sector": "Consumer",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 546.820160093997,
+        "true_spread_bps": 1054.1315232091,
+        "sigma_bps": 53.66774638081747,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00158",
+        "rating": "BB",
+        "sector": "Consumer",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 568.0965312843341,
+        "true_spread_bps": 1068.778196385,
+        "sigma_bps": 88.07118828311756,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00241",
+        "rating": "BB",
+        "sector": "Consumer",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 573.3678303671995,
+        "true_spread_bps": 1064.6631150561,
+        "sigma_bps": 84.29035328608587,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00154",
+        "rating": "BB",
+        "sector": "Energy",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 883.5801397930778,
+        "true_spread_bps": 1369.5956868534,
+        "sigma_bps": 67.29114344312337,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00410",
+        "rating": "BB",
+        "sector": "Financials",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 556.1232101306035,
+        "true_spread_bps": 1018.3882902461,
+        "sigma_bps": 54.350114757422425,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00155",
+        "rating": "BB",
+        "sector": "Energy",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 849.2167742484987,
+        "true_spread_bps": 1303.9493814929,
+        "sigma_bps": 128.76850549119933,
+        "confidence": "LOW",
+        "abstain": true
+      },
+      {
+        "instrument_id": "INS00167",
+        "rating": "BB",
+        "sector": "Technology",
+        "liquidity_bucket": "ILLIQUID",
+        "spread_bps": 572.1587486095319,
+        "true_spread_bps": 1012.7492133365,
+        "sigma_bps": 40.270268539390386,
+        "confidence": "LOW",
+        "abstain": true
+      }
+    ]
+  },
+  "adaptive_conformal": {
+    "target": 0.9,
+    "gamma": 0.02,
+    "n": 439,
+    "static_coverage": {
+      "n": 439,
+      "coverage": 0.7061503416856492,
+      "wilson_low": 0.6618972675104482,
+      "wilson_high": 0.7468267548036251,
+      "p_value": 1.0540040858715607e-29,
+      "passes": false
+    },
+    "aci_coverage": {
+      "n": 439,
+      "coverage": 0.8883826879271071,
+      "wilson_low": 0.8554916005372235,
+      "wilson_high": 0.914535424927412,
+      "p_value": 0.22911500189759393,
+      "passes": true
+    },
+    "static_mean_width_bps": 271.84130712550785,
+    "aci_mean_width_bps": 485.3970730588969,
+    "alpha_start": 0.1,
+    "alpha_final": 0.07600000000000035,
+    "alpha_mean": 0.06734090909090922,
+    "score_buffer_size": 300,
+    "window": 300,
+    "normalized_scores": false,
+    "first_half_coverage": {
+      "n": 219,
+      "coverage": 0.8767123287671232,
+      "wilson_low": 0.8265659010468595,
+      "wilson_high": 0.9138703550202302,
+      "p_value": 0.15022647655483715,
+      "passes": true
+    },
+    "second_half_coverage": {
+      "n": 220,
+      "coverage": 0.9,
+      "wilson_low": 0.853238798945531,
+      "wilson_high": 0.933031492188914,
+      "p_value": 0.5328592970640194,
+      "passes": true
+    },
+    "coverage_improvement": 0.1822323462414579,
+    "all_static_columns_present": true
+  },
+  "stress_ablation": {
+    "regime_threshold_bps": 184.53442960161297,
+    "gated": {
+      "mae_bps": 99.36286648706698,
+      "rmse_bps": 144.67034186482238,
+      "r2": 0.7752805188412211,
+      "price_mae": 3.1570065807414185,
+      "static_coverage_90": 0.7061503416856492,
+      "static_width_bps": 271.84130712550785,
+      "aci_coverage_90": 0.8883826879271071,
+      "aci_width_bps": 485.3970730588969,
+      "abstain_rate": 1.0,
+      "regime_shift_share": 1.0
+    },
+    "ungated": {
+      "mae_bps": 197.76092108652102,
+      "rmse_bps": 298.1251079821829,
+      "r2": 0.045713422307386176,
+      "price_mae": 7.0248209077998425,
+      "static_coverage_90": 0.28929384965831434,
+      "static_width_bps": 165.98453394912787,
+      "aci_coverage_90": 0.8838268792710706,
+      "aci_width_bps": 1145.9629673481552,
+      "abstain_rate": 0.32801822323462415,
+      "regime_shift_share": 0.0
+    }
+  },
+  "runtime_seconds": 60.92218090000097,
+  "rss_mb": 170.13671875,
+  "stages": {
+    "load_seconds": 0.5573746999725699,
+    "train_seconds": 13.133278300054371,
+    "calibrate_seconds": 0.24042649997863919,
+    "test_evaluate_seconds": 6.069233699934557,
+    "stress_evaluate_seconds": 33.45548240002245,
+    "artifact_write_seconds": 0.22828269994352013,
+    "report_render_seconds": 0.26177730003837496,
+    "total_seconds": 60.92218090000097
+  }
+}

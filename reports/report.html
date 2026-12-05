@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Yubi Problem 2 · Illiquid Asset Valuation</title>
+<style>
+:root { --ink:#172033; --muted:#64748b; --line:#e2e8f0; --accent:#0f766e; --bg:#f8fafc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+.hero { display:flex; justify-content:space-between; gap:24px; padding:36px 44px 24px;
+  background:linear-gradient(120deg,#0f172a,#134e4a); color:white; }
+.hero h1 { margin:6px 0 10px; font-size:32px; line-height:1.15; }
+.eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:11px; opacity:.8; }
+.sub { max-width:820px; color:#d1fae5; line-height:1.55; }
+.badge { align-self:flex-start; border:1px solid rgba(255,255,255,.3); padding:10px 12px;
+  border-radius:8px; font-size:12px; line-height:1.5; color:#ecfdf5; }
+.cards { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; padding:20px 44px; }
+.card { background:white; border:1px solid var(--line); border-radius:10px; padding:14px; }
+.card .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+.card .value { font-size:24px; font-weight:700; margin:4px 0; }
+.card .note { color:var(--muted); font-size:11px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:0 44px 16px; }
+.panel { background:white; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 44px 16px; }
+.grid .panel { margin:0; }
+h2 { font-size:16px; margin:0 0 12px; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; }
+img { width:100%; max-width:720px; display:block; margin:0 auto 8px; }
+.muted { color:var(--muted); font-size:12px; line-height:1.5; }
+@media (max-width:1100px) { .cards { grid-template-columns:repeat(3,1fr); } .grid { grid-template-columns:1fr; } }
+@media (max-width:700px) { .cards { grid-template-columns:repeat(2,1fr); } .hero { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Yubi Engineering Campus Challenge · Problem 2</div>
+        <h1>Illiquid bond valuation with calibrated uncertainty</h1>
+        <p class="sub">Point estimates are spread/OAS predictions converted through a deterministic
+        cash-flow pricer. A held-out affine recalibration removes the trade-print basis. Intervals
+        are split-conformal, normalized and Mondrian-calibrated by rating and liquidity bucket.
+        A training-range regime gate falls back to peer comparables when the observable market
+        level leaves the normal range. Hidden truth is used for evaluation only.</p>
+      </div>
+      <div class="badge">HIGH confidence = no abstention trigger<br/>LOW = indicative / abstain</div>
+    </section>
+    <section class="cards"><div class="card"><div class="label">Spread MAE</div><div class="value">20.8 bps</div><div class="note">held-out instruments</div></div><div class="card"><div class="label">Price MAE</div><div class="value">0.63</div><div class="note">per 100 face</div></div><div class="card"><div class="label">90% coverage</div><div class="value">91.1%</div><div class="note">Wilson 86.0%–94.4%</div></div><div class="card"><div class="label">95% coverage</div><div class="value">95.5%</div><div class="note">Wilson 91.4%–97.7%</div></div><div class="card"><div class="label">90% width</div><div class="value">111 bps</div><div class="note">mean spread interval</div></div><div class="card"><div class="label">Stress ACI</div><div class="value">88.8%</div><div class="note">static 70.6%; MAE 99 bps</div></div></section>
+    <section class="grid">
+      <div class="panel">
+        <h2>Reliability curve</h2>
+        <img alt="Reliability curve" src="data:image/png;base64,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"/>
+        <p class="muted">Nominal coverage (x) vs empirical coverage (y) on the held-out issuer split.
+        The dashed diagonal is perfect calibration.</p>
+        <table><thead><tr><th>Nominal</th><th>Empirical</th><th>n</th></tr></thead>
+        <tbody><tr><td>50%</td><td>57.5%</td><td>179</td></tr><tr><td>80%</td><td>86.6%</td><td>179</td></tr><tr><td>90%</td><td>91.1%</td><td>179</td></tr><tr><td>95%</td><td>95.5%</td><td>179</td></tr></tbody></table>
+      </div>
+      <div class="panel">
+        <h2>Coverage by observable bucket</h2>
+        <table><thead><tr><th>Partition</th><th>Bucket</th><th>n</th><th>Coverage</th><th>Wilson low</th><th>Pass</th></tr></thead>
+        <tbody><tr><td>Rating</td><td>A</td><td>45</td><td>88.9%</td><td>76.5%</td><td>yes</td></tr><tr><td>Rating</td><td>AAA_AA</td><td>72</td><td>86.1%</td><td>76.3%</td><td>yes</td></tr><tr><td>Rating</td><td>BB</td><td>19</td><td>100.0%</td><td>83.2%</td><td>yes</td></tr><tr><td>Rating</td><td>BBB</td><td>43</td><td>97.7%</td><td>87.9%</td><td>yes</td></tr><tr><td>Liquidity</td><td>ILLIQUID</td><td>40</td><td>97.5%</td><td>87.1%</td><td>yes</td></tr><tr><td>Liquidity</td><td>LIQUID</td><td>139</td><td>89.2%</td><td>83.0%</td><td>yes</td></tr></tbody></table>
+        <p class="muted">Pass = observed coverage ≥ nominal − 5pp and one-sided binomial test
+        against the nominal target does not reject at 1%.</p>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="panel">
+        <h2>Point accuracy vs baselines</h2>
+        <table><thead><tr><th>Model</th><th>MAE bps</th><th>RMSE bps</th><th>R²</th></tr></thead>
+        <tbody><tr><td>matrix_rating_tenor</td><td>38.9</td><td>47.9</td><td>0.763</td></tr><tr><td>last_trade_fallback_matrix</td><td>25.3</td><td>40.0</td><td>0.834</td></tr><tr><td>comparables_only</td><td>39.2</td><td>50.5</td><td>0.736</td></tr><tr><td>structural_only</td><td>27.2</td><td>37.9</td><td>0.851</td></tr><tr><td>gbm_only</td><td>21.3</td><td>34.8</td><td>0.875</td></tr><tr><td>ensemble</td><td>20.8</td><td>34.9</td><td>0.874</td></tr></tbody></table>
+        <p class="muted">Every baseline receives its own held-out affine recalibration, so the
+        comparison is about model skill rather than inherited trade-print bias.</p>
+      </div>
+      <div class="panel">
+        <h2>90% interval comparison</h2>
+        <table><thead><tr><th>Method</th><th>Coverage</th><th>Width bps</th><th>Interval score</th><th>Pinball L/U</th></tr></thead>
+        <tbody><tr><td>conformal_normalized</td><td>91.1%</td><td>111</td><td>178.0</td><td>5.59 / 3.31</td></tr><tr><td>conformal_plain</td><td>91.6%</td><td>120</td><td>202.0</td><td>6.59 / 3.51</td></tr><tr><td>gaussian_ensemble</td><td>77.1%</td><td>53</td><td>198.0</td><td>7.38 / 2.52</td></tr><tr><td>quantile_gbm_90</td><td>83.8%</td><td>85</td><td>188.0</td><td>6.80 / 2.60</td></tr></tbody></table>
+        <p class="muted">Normalized conformal should dominate plain conformal on width while
+        retaining coverage; Gaussian and quantile GBM are honest comparison baselines.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Regime-shift stress test</h2>
+      <table><thead><tr><th>Method</th><th>Coverage</th><th>Wilson low</th><th>Mean width bps</th></tr></thead>
+      <tbody><tr><td>Static conformal</td><td>70.6%</td><td>66.2%</td><td>272</td></tr><tr><td>Adaptive conformal (ACI)</td><td>88.8%</td><td>85.5%</td><td>485</td></tr></tbody></table>
+      <p class="muted">Stress data uses a different seed, 3× credit spreads, 0.3× trade intensity,
+      1.5× quote noise. The observable market level exceeds the training p99 threshold
+      (185 bps), so the gate falls back to peer comparables and
+      marks every instrument LOW confidence. Static conformal still undercovers; ACI updates α
+      online and restores long-run coverage. Final α = 0.076.</p>
+    </section>
+    <section class="grid">
+      <div class="panel">
+        <h2>Regime gate ablation</h2>
+        <table><thead><tr><th>Variant</th><th>MAE bps</th><th>R²</th><th>Static 90%</th><th>ACI 90%</th><th>ACI width</th><th>Abstain</th></tr></thead>
+        <tbody><tr><td>Gated (production)</td><td>99.4</td><td>0.775</td><td>70.6%</td><td>88.8%</td><td>485</td><td>100%</td></tr><tr><td>Ungated (ablation)</td><td>197.8</td><td>0.046</td><td>28.9%</td><td>88.4%</td><td>1146</td><td>33%</td></tr></tbody></table>
+        <p class="muted">The gate is defined only from the training distribution of the trailing
+        market spread level. The ungated row is the same model with the gate disabled; it shows
+        why the fallback exists rather than hiding the GBM's extrapolation failure.</p>
+      </div>
+      <div class="panel">
+        <h2>Selective prediction by σ</h2>
+        <table><thead><tr><th>Retained</th><th>n</th><th>MAE bps</th><th>Max error bps</th></tr></thead>
+        <tbody><tr><td>50%</td><td>90</td><td>12.7</td><td>126.6</td></tr><tr><td>60%</td><td>108</td><td>13.8</td><td>126.6</td></tr><tr><td>70%</td><td>126</td><td>16.0</td><td>126.6</td></tr><tr><td>80%</td><td>144</td><td>16.7</td><td>126.6</td></tr><tr><td>90%</td><td>162</td><td>19.7</td><td>131.7</td></tr><tr><td>95%</td><td>171</td><td>20.1</td><td>131.7</td></tr><tr><td>100%</td><td>179</td><td>20.8</td><td>131.7</td></tr></tbody></table>
+        <p class="muted">Sorting by predicted σ and retaining the lowest-uncertainty fraction
+        reduces MAE, so σ is informative even when no hard abstention threshold fires.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Largest held-out misses</h2>
+      <table><thead><tr><th>Instrument</th><th>Rating</th><th>Sector</th><th>Liquidity</th><th>Pred bps</th><th>Truth bps</th><th>σ bps</th><th>Flag</th></tr></thead>
+      <tbody><tr><td>INS00468</td><td>AAA</td><td>Energy</td><td>ILLIQUID</td><td>230.6</td><td>99.0</td><td>24.5</td><td>HIGH</td></tr><tr><td>INS00151</td><td>AA</td><td>Utilities</td><td>LIQUID</td><td>224.5</td><td>97.9</td><td>11.0</td><td>HIGH</td></tr><tr><td>INS00271</td><td>A</td><td>Industrials</td><td>LIQUID</td><td>277.4</td><td>159.8</td><td>23.2</td><td>HIGH</td></tr><tr><td>INS00051</td><td>AAA</td><td>Utilities</td><td>LIQUID</td><td>251.3</td><td>137.5</td><td>21.0</td><td>HIGH</td></tr><tr><td>INS00333</td><td>AA</td><td>Technology</td><td>LIQUID</td><td>266.1</td><td>153.7</td><td>22.9</td><td>HIGH</td></tr><tr><td>INS00552</td><td>AA</td><td>Energy</td><td>LIQUID</td><td>268.4</td><td>159.2</td><td>38.2</td><td>HIGH</td></tr><tr><td>INS00324</td><td>AAA</td><td>Energy</td><td>LIQUID</td><td>242.0</td><td>134.2</td><td>17.2</td><td>HIGH</td></tr><tr><td>INS00141</td><td>A</td><td>Financials</td><td>LIQUID</td><td>243.6</td><td>140.4</td><td>11.1</td><td>HIGH</td></tr><tr><td>INS00501</td><td>A</td><td>Financials</td><td>LIQUID</td><td>279.3</td><td>176.4</td><td>17.8</td><td>HIGH</td></tr><tr><td>INS00071</td><td>AAA</td><td>Utilities</td><td>LIQUID</td><td>259.3</td><td>160.6</td><td>23.3</td><td>HIGH</td></tr><tr><td>INS00758</td><td>A</td><td>Technology</td><td>LIQUID</td><td>280.9</td><td>192.2</td><td>14.8</td><td>HIGH</td></tr><tr><td>INS00170</td><td>A</td><td>Utilities</td><td>LIQUID</td><td>234.7</td><td>147.4</td><td>16.1</td><td>HIGH</td></tr></tbody></table>
+    </section>
+    <section class="panel">
+      <h2>Reproducibility</h2>
+      <p>Windows-10-10.0.26300-SP0; 12 logical CPUs; 15.68 GB RAM; Python 3.11.15; NumPy 2.1.3; SciPy 1.14.1; pandas 2.2.3; scikit-learn 1.5.2; seed 42; as-of 2025-01-15</p>
+      <p>Point recalibration: truth = 2.08 + 0.896 × raw spread (huber, 2 issuer folds; cross-fitted MAE 19.9 bps). Regime gate: 185 bps training p99, fallback comparables.</p>
+      <p class="muted">Artifacts: metrics.json, predictions_test.csv, predictions_stress.csv,
+      reliability.csv, reliability.png, coverage_by_bucket.csv, benchmark.json, model.pkl.
+      Synthetic sample: 774 instruments /
+      2782 trades. Stress: 439
+      instruments / 461 trades. Test: 179
+      instruments. Train time: 13.13s. Total pipeline:
+      60.36s.</p>
+    </section>
+    
+<footer style="padding:12px 44px 30px;color:#64748b;font-size:11px">
+Generated 2026-12-05T04:10:47.258070+00:00 · deterministic artifacts are
+regenerated by <code>make run</code> · no external assets.
+</footer>
+</body>
+</html>

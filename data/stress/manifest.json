@@ -1,0 +1,37 @@
+{
+  "generator_version": "1.0.0",
+  "config": {
+    "seed": 4242,
+    "n_issuers": 200,
+    "as_of": "2025-01-15",
+    "lookback_days": 365,
+    "regime": "stress",
+    "spread_multiplier": 3.0,
+    "liquidity_multiplier": 0.3,
+    "noise_multiplier": 1.5,
+    "output_dir": "data/stress",
+    "test_only_sector": 6,
+    "calib_only_sector": 7
+  },
+  "counts": {
+    "issuers": 200,
+    "instruments": 439,
+    "trades": 461,
+    "truth_rows": 439
+  },
+  "split_counts": {
+    "stress": 200
+  },
+  "curve_dates": [
+    "2023-12-17",
+    "2025-01-15"
+  ],
+  "files": [
+    "issuers.csv",
+    "instruments.csv",
+    "trades.csv",
+    "splits.csv",
+    "curve_params.csv",
+    "hidden/truth.csv"
+  ]
+}
