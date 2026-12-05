@@ -1,8 +1,8 @@
 Problem Number & Title: Problem 2 – Illiquid Asset Valuation & Uncertainty Calibration
 Candidate Name: Dhruv Kumar
 Institution & Roll Identifier: VIT Bhopal University | 23BCE10160
-GitHub Repository Link: <REPO_URL>
-Target Commit Hash: <COMMIT_SHA>
+GitHub Repository Link: https://github.com/Dm9582/yubi-challenge-2
+Target Commit Hash: fa20cf6c396a2a00c8f0cc2743546e93e903f5c0
 
 ## 1. Problem Definition
 
